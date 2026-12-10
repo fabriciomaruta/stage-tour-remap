@@ -2,6 +2,8 @@
 
 Unofficial tool to remap the **5-lane gamepad** controls in *STAGE TOUR* (Steam, AppID 4452700) so the lanes sit where you want them, for example a Guitar Hero-style layout on a regular controller.
 
+![In-game: LT, LB, RB, RT and A on the lane buttons](docs/ingame.png)
+
 Default layout:
 
 | Lane | Button |
@@ -16,7 +18,7 @@ Star Power stays on Select. Menus are untouched. Every color can be moved to any
 
 > Not affiliated with the game's developers or publisher. This tool does **not** contain or redistribute any game files: it edits the file in *your own* installation and keeps a backup next to it.
 >
-> **Status:** the patcher is verified at file level (patch, re-read, restore is byte-identical). In-game confirmation on more setups is welcome: please open an issue with your result.
+> **Status:** confirmed working in game on a handheld PC running Linux (Proton). The patcher is also verified at file level (patch, re-read, byte-identical restore). Reports from Windows and other setups are welcome: please open an issue with your result.
 
 ## Graphical editor (recommended)
 
