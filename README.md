@@ -18,7 +18,18 @@ Star Power stays on Select. Menus are untouched. Every color can be moved to any
 >
 > **Status:** the patcher is verified at file level (patch, re-read, restore is byte-identical). In-game confirmation on more setups is welcome: please open an issue with your result.
 
-## Use (Windows)
+## Graphical editor (recommended)
+
+Double-click **`start.bat`** (Windows) or run `python3 gui.py` (Linux). Your browser opens a local page (nothing leaves your PC) where you can:
+
+- pick the button for **every** action: lanes, Star Power, track speed, menus, drums, vocals;
+- switch the labels between **Xbox** (A/B/X/Y, LB/RB, LT/RT) and **PlayStation** (✕ ○ □ △, L1/R1, L2/R2);
+- assign several buttons to one action, and get a warning when a button is used twice;
+- load the **Guitar Hero preset** in one click, edit either scheme, restore the original.
+
+**Important:** this *replaces* the game's built-in scheme **"Controller: classic"** (pt-BR "Controle: clássico") in your game files, so select that scheme in-game. A backup is kept and *Restore* brings it back.
+
+## Command line (Windows)
 
 1. Install [Python 3](https://www.python.org/downloads/) (tick **Add to PATH**).
 2. Close the game.

@@ -117,6 +117,47 @@ def patch(src, dst, lanes, schemes):
     return done
 
 
+def read_schemes(src, wanted):
+    """{asset name: Bindings dict} for the wanted scheme assets in a bundle."""
+    import UnityPy
+    out = {}
+    for o in UnityPy.load(src).objects:
+        if o.type.name == "TextAsset":
+            d = o.read()
+            if d.m_Name in wanted:
+                out[d.m_Name] = json.loads(text_of(d).lstrip("\ufeff"))["Schemes"][0]["Bindings"]
+    gc.collect()
+    return out
+
+
+def patch_bindings(src, dst, edits):
+    """edits = {scheme asset name: {action: [binding paths]}}. Writes a new bundle to dst."""
+    import UnityPy
+    env = UnityPy.load(src)
+    done = []
+    for o in env.objects:
+        if o.type.name != "TextAsset":
+            continue
+        d = o.read()
+        if d.m_Name not in edits:
+            continue
+        raw = text_of(d)
+        j = json.loads(raw.lstrip("\ufeff"))
+        b = j["Schemes"][0]["Bindings"]
+        for action, paths in edits[d.m_Name].items():
+            b[action] = list(paths)
+        d.m_Script = ("\ufeff" if raw.startswith("\ufeff") else "") + json.dumps(j, indent=2, ensure_ascii=False)
+        d.save()
+        done.append(d.m_Name)
+    if not done:
+        raise RuntimeError("Nothing was patched.")
+    with open(dst, "wb") as fh:
+        fh.write(env.file.save(packer="original"))
+    del env
+    gc.collect()
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game-dir")
