@@ -1,0 +1,61 @@
+# Stage Tour Controller Remap
+
+Unofficial tool to remap the **5-lane gamepad** controls in *STAGE TOUR* (Steam, AppID 4452700) so the lanes sit where you want them, for example a Guitar Hero-style layout on a regular controller.
+
+Default layout:
+
+| Lane | Button |
+|---|---|
+| Green | LT |
+| Red | LB |
+| Yellow | RB |
+| Blue | RT |
+| Orange | A |
+
+Star Power stays on Select. Menus are untouched. Every color can be moved to any button you like.
+
+> Not affiliated with the game's developers or publisher. This tool does **not** contain or redistribute any game files: it edits the file in *your own* installation and keeps a backup next to it.
+>
+> **Status:** the patcher is verified at file level (patch, re-read, restore is byte-identical). In-game confirmation on more setups is welcome: please open an issue with your result.
+
+## Use (Windows)
+
+1. Install [Python 3](https://www.python.org/downloads/) (tick **Add to PATH**).
+2. Close the game.
+3. Double-click `apply.bat`. It asks which button each color should use (Enter keeps the default).
+4. In game, pick **Controller: classic** (pt-BR "Controle: clássico") as the control scheme with the 5-lane gamepad.
+
+To undo: double-click `restore.bat`, or use Steam > Properties > Installed Files > *Verify integrity*.
+
+## Use (Linux / Steam Deck / Proton)
+
+```bash
+python3 -m pip install UnityPy
+python3 patch_controls.py            # interactive
+```
+
+On immutable distros without pip, run it from a venv or on another machine and copy the patched bundle over (back up the `.orig` first).
+
+## Customize
+
+Interactive, flags, or a file:
+
+```bash
+python patch_controls.py --green LT --red LB --yellow RB --blue RT --orange A
+python patch_controls.py --config layout.json        # see layout.example.json
+python patch_controls.py --scheme both               # shoulders (classic) | default | both
+python patch_controls.py --game-dir "D:/SteamLibrary/steamapps/common/STAGE TOUR"
+python patch_controls.py --restore
+```
+
+Buttons: `LT RT LB RB A B X Y DUP DDOWN DLEFT DRIGHT L3 R3`. Each color needs a different button. Priority: command line, then `--config`, then defaults.
+
+## Notes
+
+- Game updates or *Verify integrity* restore the original file. Run the tool again afterwards.
+- The patcher always re-patches from the pristine `.orig`, so running it repeatedly never stacks changes.
+- How it works: control schemes are JSON text assets in an Addressables bundle (`pcgroupb_*.bundle`). The tool rewrites `FiveLaneGamepad/Lane1..5` with [UnityPy](https://github.com/K0lb3/UnityPy).
+
+## License
+
+MIT, see `LICENSE`.
