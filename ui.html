@@ -4,99 +4,124 @@
 <meta charset="utf-8">
 <title>Stage Tour Controller Remap</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <style>
-:root{--bg:#0e1015;--panel:#171a22;--panel2:#1e222d;--line:#2a2f3d;--text:#e8eaf0;--mute:#8a91a5;--accent:#ff4d6d;--accent2:#ffb703;--ok:#3ddc97;--warn:#ffb703}
+:root{--bg:#0e1015;--panel:#171a22;--panel2:#1e222d;--line:#2a2f3d;--text:#e8eaf0;--mute:#9aa1b5;--accent:#ff4d6d;--ok:#3ddc97;--warn:#ffb703}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#2a1530 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 120px}
-h1{margin:0;font-size:26px;letter-spacing:.3px}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#2a1530 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 130px}
+h1{margin:0;font-size:clamp(22px,4vw,28px);letter-spacing:.3px}
 h1 span{color:var(--accent)}
 .sub{color:var(--mute);margin:4px 0 18px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
-.bar .grow{flex:1;min-width:220px}
-input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px;font:inherit}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:9px 14px}
-button:hover{border-color:#47506a}
-button.primary{background:linear-gradient(135deg,var(--accent),#c1275a);border:0;font-weight:650}
-button.primary:disabled{opacity:.4;cursor:not-allowed}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;border-radius:0;background:var(--panel2);padding:8px 14px}
-.seg button.on{background:var(--accent);color:#fff;font-weight:650}
-.notice{border:1px solid #5a3a14;background:#2a1f10;color:#ffd9a0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.grow{flex:1;min-width:220px}
+input[type=text]{width:100%;min-height:44px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit}
+button{font:inherit;cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 16px;transition:border-color .15s,background-color .15s,opacity .15s}
+button:hover{border-color:#5a6485}
+:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+button.primary{background:linear-gradient(135deg,var(--accent),#c1275a);border:0;font-weight:650;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.link{min-height:32px;border:0;background:none;color:var(--mute);text-decoration:underline;padding:4px 8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--panel2)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:650}
+.notice{border:1px solid #6a4a1a;background:#2a1f10;color:#ffd9a0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
 .notice b{color:#fff}
-.err{border-color:#6b1f2e;background:#2b1018;color:#ffb4c0}
+.notice.err{border-color:#7b2a3a;background:#2b1018;color:#ffc2cd}
+.notice.help{border-color:var(--line);background:var(--panel);color:var(--text)}
 .tabs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
-.tabs button.on{border-color:var(--accent);color:#fff;background:#2a1822}
+.tabs button[aria-selected=true]{border-color:var(--accent);background:#2a1822}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 8px 10px;margin-bottom:14px}
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mute);margin:12px 10px 4px}
-.row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px}
 .row:hover{background:var(--panel2)}
-.row .name{width:210px;flex:none}
-.row .name small{display:block;color:var(--mute);font-size:12px}
+.row .name{width:200px;flex:none}
+.row .name small{display:block;color:var(--mute);font-size:13px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;flex:1;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 4px;font-size:13px}
-.chip.dup{border-color:var(--warn)}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 4px;font-size:14px}
+.chip.dup{border-color:var(--warn);padding-right:10px}
 .chip.none{color:var(--mute);padding:3px 12px}
-.g{white-space:nowrap;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#0b0d12;background:#9aa3b8}
-.g.sq{border-radius:999px;width:auto;min-width:26px;padding:0 9px;height:24px}
-.btn .g{width:30px;height:30px;font-size:13px}.btn .g.sq{height:30px;min-width:46px;width:auto;padding:0 10px}
-.edit{margin-left:auto;font-size:13px;padding:5px 11px}
+.g{white-space:nowrap;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#0b0d12;background:#9aa3b8}
+.g.sq{border-radius:999px;width:auto;min-width:30px;padding:0 10px}
+.btn .g{width:32px;height:32px}.btn .g.sq{height:32px;min-width:48px;width:auto;padding:0 10px}
+.warnmark{color:var(--warn);font-weight:800}
 .changed{box-shadow:inset 3px 0 0 var(--accent)}
-.pop{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:9}
-.pop.on{display:grid}
-.pop .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(560px,94vw)}
-.pop h3{margin:0 0 4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
-.btn{display:flex;gap:8px;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;user-select:none}
-.btn.on{border-color:var(--ok);background:#12281f}
-.foot{position:fixed;left:0;right:0;bottom:0;background:#0e1015ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
-.toast{position:fixed;top:16px;right:16px;background:#12281f;border:1px solid var(--ok);padding:10px 14px;border-radius:10px;display:none;z-index:20}
+.overlay{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:30;padding:12px}
+.overlay.on{display:grid}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(580px,100%);max-height:92vh;overflow:auto}
+.box h3{margin:0 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0}
+.btn{display:flex;justify-content:center;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.btn[aria-pressed=true]{border-color:var(--ok);background:#12281f}
+.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0e1015ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;top:16px;right:16px;max-width:min(420px,calc(100% - 32px));background:#12281f;border:1px solid var(--ok);padding:12px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.on{opacity:1}
 .muted{color:var(--mute)}
+code{background:var(--panel2);padding:1px 6px;border-radius:6px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){.row{flex-wrap:wrap}.row .name{width:100%}.foot button{flex:1 1 45%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Stage Tour <span>Controller Remap</span></h1>
-  <div class="sub">Pick the button for every action. Unofficial tool, not affiliated with the game's developers.</div>
+  <p class="sub">Pick the button for every action. Unofficial tool, not affiliated with the game's developers.</p>
 
   <div class="bar">
-    <div class="grow"><input id="game" type="text" placeholder="Path to the STAGE TOUR folder (contains StageTour.exe)"></div>
+    <div class="grow"><label class="sr" for="game">Game folder</label><input id="game" type="text" placeholder="Path to the STAGE TOUR folder (contains StageTour.exe)"></div>
     <button id="setgame">Use this folder</button>
-    <div class="seg" id="layout"><button data-l="xbox" class="on">Xbox</button><button data-l="ps">PlayStation</button></div>
+    <div class="seg" id="layout" role="group" aria-label="Button labels">
+      <button data-l="xbox" aria-pressed="true">Xbox</button><button data-l="ps" aria-pressed="false">PlayStation</button>
+    </div>
   </div>
 
-  <div class="notice" id="warn">
+  <div class="notice" id="warn" role="note">
     <b>This replaces the game's built-in controller scheme.</b>
-    What you save here overwrites <b>"Controller: classic"</b> (pt-BR: "Controle: clássico") in the game files, so choose that scheme in-game.
-    Your original is kept as a backup (<code>.orig</code>) and you can restore it anytime. Game updates or Steam's "Verify integrity" undo the change.
+    What you save here overwrites <b>"Controller: classic"</b> (pt-BR: "Controle: clássico") in the game files, so pick that scheme in-game.
+    Your original is kept as a backup (<code>.orig</code>) and can be restored anytime. Game updates or Steam's "Verify integrity" undo the change. Close the game before applying.
   </div>
-  <div class="notice err" id="err" style="display:none"></div>
+  <div class="notice err" id="err" role="alert" style="display:none"></div>
+  <div class="notice help" id="help" style="display:none">
+    <b>Game not found yet.</b> Paste the folder that contains <code>StageTour.exe</code>, for example<br>
+    <code>C:\Program Files (x86)\Steam\steamapps\common\STAGE TOUR</code>
+    <span class="muted">(Steam: right-click the game, Manage, Browse local files).</span>
+  </div>
 
   <div id="main" style="display:none">
     <div class="bar">
-      <b>Scheme to edit</b>
-      <div class="seg" id="scheme"><button data-s="classic" class="on">Classic (the usual one)</button><button data-s="default">Default</button></div>
+      <b id="slabel">Scheme to edit</b>
+      <div class="seg" id="scheme" role="group" aria-labelledby="slabel">
+        <button data-s="classic" aria-pressed="true">Classic (the usual one)</button><button data-s="default" aria-pressed="false">Default</button>
+      </div>
       <label class="muted"><input type="checkbox" id="both"> also apply the same edits to the other scheme</label>
     </div>
-    <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
     <div id="sections"></div>
+    <p class="muted" id="legend"></p>
   </div>
 </div>
 
 <div class="foot" id="foot" style="display:none">
   <button id="preset">Preset: Guitar Hero (LT · LB · RB · RT · A)</button>
-  <button id="reset">Discard my edits</button>
+  <button id="reset">Discard all edits</button>
   <button id="restore">Restore original game file</button>
   <button class="primary" id="apply" disabled>Apply to game</button>
 </div>
 
-<div class="pop" id="pop"><div class="box">
+<div class="overlay" id="pop" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="box">
   <h3 id="ptitle"></h3>
-  <div class="muted">Click buttons to add or remove them. Several buttons can trigger the same action.</div>
+  <div class="muted">Select the buttons that trigger this action. You can pick more than one.</div>
   <div class="grid" id="pgrid"></div>
-  <div style="text-align:right"><button class="primary" id="pdone">Done</button></div>
+  <div class="actions"><button id="pclear">Clear</button><button id="pundo">Back to original</button><button class="primary" id="pdone">Done</button></div>
 </div></div>
-<div class="toast" id="toast"></div>
+
+<div class="overlay" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dtitle"><div class="box">
+  <h3 id="dtitle"></h3><p id="dtext" class="muted"></p>
+  <div class="actions"><button id="dno">Cancel</button><button class="primary" id="dyes">Continue</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const TOKEN="__TOKEN__";
@@ -106,136 +131,116 @@ const api=async(path,body)=>{
   const j=await r.json(); if(!r.ok) throw new Error(j.error||r.statusText); return j;
 };
 const P="<Gamepad>/";
-// name per layout, glyph, color
 const BTN=[
- ["buttonSouth","A","✕","#3ddc97","#6aa6ff"],
- ["buttonEast","B","○","#ff5d6c","#ff6b6b"],
- ["buttonWest","X","□","#5aa9ff","#e58bd8"],
- ["buttonNorth","Y","△","#ffd23f","#46d6a0"],
- ["leftShoulder","LB","L1","#aab2c5","#aab2c5"],
- ["rightShoulder","RB","R1","#aab2c5","#aab2c5"],
- ["leftTrigger","LT","L2","#c9a7ff","#c9a7ff"],
- ["rightTrigger","RT","R2","#c9a7ff","#c9a7ff"],
- ["select","View","Create","#9aa3b8","#9aa3b8"],
- ["start","Menu","Options","#9aa3b8","#9aa3b8"],
- ["dpad/up","D-Pad ↑","D-Pad ↑","#e8eaf0","#e8eaf0"],
- ["dpad/down","D-Pad ↓","D-Pad ↓","#e8eaf0","#e8eaf0"],
- ["dpad/left","D-Pad ←","D-Pad ←","#e8eaf0","#e8eaf0"],
- ["dpad/right","D-Pad →","D-Pad →","#e8eaf0","#e8eaf0"],
- ["leftStickPress","L3","L3","#9aa3b8","#9aa3b8"],
- ["rightStickPress","R3","R3","#9aa3b8","#9aa3b8"],
- ["leftStick/up","LS ↑","LS ↑","#9aa3b8","#9aa3b8"],
- ["leftStick/down","LS ↓","LS ↓","#9aa3b8","#9aa3b8"],
- ["leftStick/left","LS ←","LS ←","#9aa3b8","#9aa3b8"],
- ["leftStick/right","LS →","LS →","#9aa3b8","#9aa3b8"],
- ["rightStick/up","RS ↑","RS ↑","#9aa3b8","#9aa3b8"],
- ["rightStick/down","RS ↓","RS ↓","#9aa3b8","#9aa3b8"],
- ["rightStick/left","RS ←","RS ←","#9aa3b8","#9aa3b8"],
- ["rightStick/right","RS →","RS →","#9aa3b8","#9aa3b8"],
+ ["buttonSouth","A","✕","#3ddc97","#7fb2ff"],["buttonEast","B","○","#ff6b78","#ff7b7b"],
+ ["buttonWest","X","□","#6db3ff","#f0a0e0"],["buttonNorth","Y","△","#ffd23f","#46d6a0"],
+ ["leftShoulder","LB","L1"],["rightShoulder","RB","R1"],["leftTrigger","LT","L2"],["rightTrigger","RT","R2"],
+ ["select","View","Create"],["start","Menu","Options"],
+ ["dpad/up","D-Pad ↑","D-Pad ↑"],["dpad/down","D-Pad ↓","D-Pad ↓"],["dpad/left","D-Pad ←","D-Pad ←"],["dpad/right","D-Pad →","D-Pad →"],
+ ["leftStickPress","L3","L3"],["rightStickPress","R3","R3"],
+ ["leftStick/up","LS ↑","LS ↑"],["leftStick/down","LS ↓","LS ↓"],["leftStick/left","LS ←","LS ←"],["leftStick/right","LS →","LS →"],
+ ["rightStick/up","RS ↑","RS ↑"],["rightStick/down","RS ↓","RS ↓"],["rightStick/left","RS ←","RS ←"],["rightStick/right","RS →","RS →"],
 ];
 const BY={}; BTN.forEach(b=>BY[P+b[0]]=b);
-const SECTIONS=[
- ["FiveLaneGamepad","5-lane gamepad","The mode used with a normal controller"],
- ["FourLaneGamepad","4-lane gamepad",""],
- ["FourLaneDrums","Drums on a gamepad",""],
- ["Vocals","Vocals",""],
- ["Menu","Menus",""],
-];
+const FACE=["buttonSouth","buttonEast","buttonWest","buttonNorth"].map(x=>P+x);
+const SECTIONS=[["FiveLaneGamepad","5-lane gamepad","the mode used with a normal controller"],["FourLaneGamepad","4-lane gamepad",""],["FourLaneDrums","Drums on a gamepad",""],["Vocals","Vocals",""],["Menu","Menus",""]];
 const LANE5={Lane1:["Lane 1","Green"],Lane2:["Lane 2","Red"],Lane3:["Lane 3","Yellow"],Lane3Alt:["Lane 3 (extra)","Yellow, second button"],Lane4:["Lane 4","Blue"],Lane5:["Lane 5","Orange"]};
 const NICE={Power:"Star Power",SpeedUp:"Track speed +",SpeedDown:"Track speed −",ResetSection:"Restart section",JumpUp:"Jump up",JumpDown:"Jump down",Kick:"Kick pedal",RedPad:"Red pad",YellowPad:"Yellow pad",BluePad:"Blue pad",GreenPad:"Green pad"};
-function label(action){
-  const [sec,name]=action.split("/");
-  if(sec==="FiveLaneGamepad"&&LANE5[name]) return LANE5[name];
-  if(sec==="FourLaneGamepad"&&/^Lane\d$/.test(name)) return [name.replace("Lane","Lane "),""];
-  return [NICE[name]||name.replace(/([a-z])([A-Z])/g,"$1 $2"),""];
-}
-const GH={ "FiveLaneGamepad/Lane1":["leftTrigger"],"FiveLaneGamepad/Lane2":["leftShoulder"],"FiveLaneGamepad/Lane3":["rightShoulder"],"FiveLaneGamepad/Lane3Alt":[],"FiveLaneGamepad/Lane4":["rightTrigger"],"FiveLaneGamepad/Lane5":["buttonSouth"] };
+function label(a){const [sec,n]=a.split("/");
+  if(sec==="FiveLaneGamepad"&&LANE5[n]) return LANE5[n];
+  if(sec==="FourLaneGamepad"&&/^Lane\d$/.test(n)) return [n.replace("Lane","Lane "),""];
+  return [NICE[n]||n.replace(/([a-z])([A-Z])/g,"$1 $2"),""]}
+const GH={"FiveLaneGamepad/Lane1":["leftTrigger"],"FiveLaneGamepad/Lane2":["leftShoulder"],"FiveLaneGamepad/Lane3":["rightShoulder"],"FiveLaneGamepad/Lane3Alt":[],"FiveLaneGamepad/Lane4":["rightTrigger"],"FiveLaneGamepad/Lane5":["buttonSouth"]};
 
-let S=null, layout="xbox", scheme="classic", tab="FiveLaneGamepad", edits={classic:{},default:{}}, editing=null;
-const cur=(sch,a)=>edits[sch][a]??S.schemes[sch][a]??[];
+let S=null,layout="xbox",scheme="classic",tab="FiveLaneGamepad",edits={classic:{},default:{}},editing=null,opener=null;
+const other=()=>scheme==="classic"?"default":"classic";
+const base=(sch,a)=>S.schemes[sch][a]??[];
+const cur=(sch,a)=>edits[sch][a]??base(sch,a);
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 const changedCount=()=>Object.values(edits).reduce((n,e)=>n+Object.keys(e).length,0);
+function setEdit(a,v,sch){ if(same(v,base(sch,a))) delete edits[sch][a]; else edits[sch][a]=v }
+function setBoth(a,v){ setEdit(a,v,scheme); if($("#both").checked&&a in S.schemes[other()]) setEdit(a,v,other()) }
 
-function glyph(path){
-  const b=BY[path]; const i=layout==="xbox"?1:2, c=layout==="xbox"?b?.[3]:b?.[4];
-  if(!b) return `<span class="g sq">?</span>`;
-  const round=["buttonSouth","buttonEast","buttonWest","buttonNorth"].some(x=>P+x===path);
-  return `<span class="g ${round?"":"sq"}" style="background:${c}" title="${b[i]}">${b[i]}</span>`;
+function glyph(p){
+  const b=BY[p]; if(!b) return `<span class="g sq">?</span>`;
+  const i=layout==="xbox"?1:2, c=(layout==="xbox"?b[3]:b[4])||"#aab2c5", face=FACE.includes(p);
+  return `<span class="g ${face?"":"sq"}" style="background:${c}" aria-hidden="true">${b[i]}</span><span class="sr">${b[i]}</span>`;
 }
-function btnName(path){return ""}
 function render(){
-  $("#err").style.display="none";
-  if(!S||!S.found){ $("#main").style.display="none";$("#foot").style.display="none";
-    if(S&&S.error){$("#err").textContent=S.error;$("#err").style.display="block"}
-    else if(S&&S.game&&!S.found){$("#err").textContent="STAGE TOUR was not found in that folder.";$("#err").style.display="block"} return }
-  $("#main").style.display="block";$("#foot").style.display="flex";
+  const err=$("#err"); err.style.display="none"; $("#help").style.display="none";
+  const ok=S&&S.found;
+  $("#main").style.display=ok?"block":"none"; $("#foot").style.display=ok?"flex":"none";
+  if(!ok){
+    if(S&&S.error){err.textContent=S.error;err.style.display="block"}
+    else $("#help").style.display="block";
+    return;
+  }
   $("#game").value=S.game;
   const data=S.schemes[scheme];
-  $("#tabs").innerHTML=SECTIONS.filter(s=>Object.keys(data).some(a=>a.startsWith(s[0]+"/")))
-    .map(s=>`<button data-t="${s[0]}" class="${tab===s[0]?"on":""}">${s[1]}</button>`).join("");
+  $("#tabs").innerHTML=SECTIONS.filter(s=>Object.keys(data).some(a=>a.startsWith(s[0]+"/"))).map(s=>
+    `<button role="tab" data-t="${s[0]}" aria-selected="${tab===s[0]}">${s[1]}</button>`).join("");
   const sec=SECTIONS.find(s=>s[0]===tab)||SECTIONS[0];
   const acts=Object.keys(data).filter(a=>a.startsWith(sec[0]+"/"));
   const use={}; acts.forEach(a=>cur(scheme,a).forEach(p=>use[p]=(use[p]||0)+1));
-  $("#sections").innerHTML=`<div class="card"><h2>${sec[1]}${sec[2]?" · "+sec[2]:""}</h2>`+acts.map(a=>{
-    const [n,sub]=label(a), v=cur(scheme,a), ch=a in edits[scheme]&&!same(edits[scheme][a],S.schemes[scheme][a]);
+  let anyDup=false;
+  $("#sections").innerHTML=`<div class="card" role="tabpanel"><h2>${sec[1]}${sec[2]?" · "+sec[2]:""}</h2>`+acts.map(a=>{
+    const [n,sub]=label(a), v=cur(scheme,a), ch=a in edits[scheme];
     return `<div class="row ${ch?"changed":""}"><div class="name">${n}${sub?`<small>${sub}</small>`:""}</div>
-     <div class="chips">${v.length?v.map(p=>`<span class="chip ${use[p]>1?"dup":""}" title="${use[p]>1?"Also used by another action in this group":""}">${glyph(p)}${btnName(p)}</span>`).join(""):`<span class="chip none">not bound</span>`}</div>
-     <button class="edit" data-a="${a}">Change</button></div>`}).join("")+`</div>`;
-  $("#apply").disabled=!changedCount();
+     <div class="chips">${v.length?v.map(p=>{const d=use[p]>1;anyDup=anyDup||d;return `<span class="chip ${d?"dup":""}">${glyph(p)}${d?`<span class="warnmark" title="Also used by another action in this group">!</span>`:""}</span>`}).join(""):`<span class="chip none">not bound</span>`}</div>
+     ${ch?`<button class="link" data-r="${a}" aria-label="Reset ${n}">reset</button>`:""}
+     <button data-a="${a}" aria-label="Change ${n}">Change</button></div>`}).join("")+`</div>`;
+  $("#legend").innerHTML=anyDup?`<span class="warnmark">!</span> This button is bound to more than one action in this group.`:"";
+  const n=changedCount();
+  $("#apply").disabled=!n; $("#apply").textContent="Apply to game"+(n?` (${n} change${n>1?"s":""})`:"");
   $("#restore").style.display=S.patched?"":"none";
-  document.querySelectorAll("#scheme button").forEach(b=>b.classList.toggle("on",b.dataset.s===scheme));
-  document.querySelectorAll("#layout button").forEach(b=>b.classList.toggle("on",b.dataset.l===layout));
+  document.querySelectorAll("#scheme button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===scheme));
+  document.querySelectorAll("#layout button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===layout));
 }
-function setEdit(a,v,sch){
-  const base=S.schemes[sch][a]??[];
-  if(same(v,base)) delete edits[sch][a]; else edits[sch][a]=v;
-}
-function openPop(a){
-  editing=a; const [n,sub]=label(a);
-  $("#ptitle").textContent=n+(sub?" ("+sub+")":"");
-  drawPop(); $("#pop").classList.add("on");
-}
-function drawPop(){
-  const v=cur(scheme,editing);
-  $("#pgrid").innerHTML=BTN.map(b=>{const p=P+b[0];return `<div class="btn ${v.includes(p)?"on":""}" data-p="${p}">${glyph(p)}<span>${btnName(p)}</span></div>`}).join("");
-}
-function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",3200)}
+function openOverlay(id,focusSel){const o=$(id);o.classList.add("on");(o.querySelector(focusSel)||o.querySelector("button")).focus()}
+function closeOverlay(id){$(id).classList.remove("on");if(opener&&document.contains(opener))opener.focus()}
+function openPop(a,from){opener=from;editing=a;const [n,sub]=label(a);$("#ptitle").textContent=n+(sub?" ("+sub+")":"");drawPop();openOverlay("#pop","#pgrid button")}
+function drawPop(){const v=cur(scheme,editing);
+  $("#pgrid").innerHTML=BTN.map(b=>{const p=P+b[0];return `<button class="btn" data-p="${p}" aria-pressed="${v.includes(p)}">${glyph(p)}</button>`}).join("")}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),4200)}
+function ask(title,text,yes){return new Promise(res=>{
+  $("#dtitle").textContent=title;$("#dtext").textContent=text;$("#dyes").textContent=yes||"Continue";
+  const prev=document.activeElement;openOverlay("#dlg","#dyes");
+  const done=v=>{$("#dlg").classList.remove("on");$("#dyes").onclick=$("#dno").onclick=null;prev&&prev.focus();res(v)};
+  $("#dyes").onclick=()=>done(true);$("#dno").onclick=()=>done(false)})}
+function fail(x){const e=$("#err");e.textContent=x.message||String(x);e.style.display="block"}
 
 document.addEventListener("click",async e=>{
-  const t=e.target.closest("button,.btn"); if(!t) return;
+  const t=e.target.closest("button"); if(!t) return;
   if(t.dataset.t){tab=t.dataset.t;render()}
-  else if(t.dataset.a){openPop(t.dataset.a)}
+  else if(t.dataset.a){openPop(t.dataset.a,t)}
+  else if(t.dataset.r){setEdit(t.dataset.r,base(scheme,t.dataset.r),scheme);if($("#both").checked)setEdit(t.dataset.r,base(other(),t.dataset.r),other());render()}
   else if(t.dataset.s){scheme=t.dataset.s;render()}
-  else if(t.dataset.l){layout=t.dataset.l;render()}
-  else if(t.dataset.p){
-    const v=[...cur(scheme,editing)]; const i=v.indexOf(t.dataset.p);
-    i>=0?v.splice(i,1):v.push(t.dataset.p);
-    setEdit(editing,v,scheme);
-    if($("#both").checked) setEdit(editing,v,scheme==="classic"?"default":"classic");
-    drawPop();render();
-  }
-  else if(t.id==="pdone"){$("#pop").classList.remove("on")}
-  else if(t.id==="reset"){edits={classic:{},default:{}};render()}
-  else if(t.id==="preset"){
-    for(const [a,names] of Object.entries(GH)){
-      const v=names.map(n=>P+n);
-      if(a in S.schemes[scheme]) setEdit(a,v,scheme);
-      if($("#both").checked&&a in S.schemes[scheme==="classic"?"default":"classic"]) setEdit(a,v,scheme==="classic"?"default":"classic");
-    } tab="FiveLaneGamepad";render();
-  }
-  else if(t.id==="setgame"){try{S=await api("/api/game",{path:$("#game").value});edits={classic:{},default:{}};render()}catch(x){S={...S,found:false,error:x.message};render()}}
+  else if(t.dataset.l){layout=t.dataset.l;render();if($("#pop").classList.contains("on"))drawPop()}
+  else if(t.dataset.p){const v=[...cur(scheme,editing)],i=v.indexOf(t.dataset.p);i>=0?v.splice(i,1):v.push(t.dataset.p);setBoth(editing,v);drawPop();render();$("#pgrid").querySelector(`[data-p="${t.dataset.p}"]`).focus()}
+  else if(t.id==="pclear"){setBoth(editing,[]);drawPop();render()}
+  else if(t.id==="pundo"){setBoth(editing,base(scheme,editing));drawPop();render()}
+  else if(t.id==="pdone"){closeOverlay("#pop")}
+  else if(t.id==="reset"){if(changedCount()&&await ask("Discard all edits?","Your unsaved changes will be lost.","Discard")){edits={classic:{},default:{}};render()}}
+  else if(t.id==="preset"){for(const [a,names] of Object.entries(GH)){if(a in S.schemes[scheme])setBoth(a,names.map(n=>P+n))}tab="FiveLaneGamepad";render();toast("Guitar Hero preset loaded. Nothing is saved until you press Apply.")}
+  else if(t.id==="setgame"){try{S=await api("/api/game",{path:$("#game").value});edits={classic:{},default:{}};render()}catch(x){S={found:false,error:x.message};render()}}
   else if(t.id==="apply"){
-    if(!confirm("This overwrites the game's controller scheme file (a backup is kept). Close the game first. Continue?")) return;
-    try{const r=await api("/api/apply",{schemes:edits});S=r.state;edits={classic:{},default:{}};render();toast("Applied. Now pick the same scheme in-game ("+r.patched.length+" scheme(s) patched).")}
-    catch(x){$("#err").textContent=x.message;$("#err").style.display="block"}
+    if(!await ask("Overwrite the game's controller scheme?","This replaces \"Controller: classic\" in your game files. A backup is kept and you can restore it. Make sure the game is closed.","Apply")) return;
+    t.disabled=true;t.textContent="Applying…";
+    try{const r=await api("/api/apply",{schemes:edits});S=r.state;edits={classic:{},default:{}};render();toast("Applied. In game, choose the same scheme ("+r.patched.length+" patched).")}
+    catch(x){fail(x);render()}
   }
   else if(t.id==="restore"){
-    if(!confirm("Put the original game file back?")) return;
-    try{const r=await api("/api/restore",{});S=r.state;edits={classic:{},default:{}};render();toast("Original restored.")}catch(x){$("#err").textContent=x.message;$("#err").style.display="block"}
+    if(!await ask("Restore the original file?","The game goes back to its stock controller schemes.","Restore")) return;
+    try{const r=await api("/api/restore",{});S=r.state;edits={classic:{},default:{}};render();toast("Original restored.")}catch(x){fail(x)}
   }
 });
-$("#pop").addEventListener("click",e=>{if(e.target.id==="pop")$("#pop").classList.remove("on")});
-api("/api/state").then(s=>{S=s;if(!s.game)S={found:false};render()}).catch(x=>{$("#err").textContent=x.message;$("#err").style.display="block"});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if($("#dlg").classList.contains("on"))$("#dno").click();else if($("#pop").classList.contains("on"))closeOverlay("#pop")}
+  if(e.key==="Enter"&&e.target.id==="game")$("#setgame").click();
+});
+$("#pop").addEventListener("click",e=>{if(e.target.id==="pop")closeOverlay("#pop")});
+window.addEventListener("beforeunload",e=>{if(changedCount()){e.preventDefault();e.returnValue=""}});
+api("/api/state").then(s=>{S=s;render()}).catch(fail);
 </script>
 </body>
 </html>

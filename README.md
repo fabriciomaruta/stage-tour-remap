@@ -61,6 +61,17 @@ python patch_controls.py --restore
 
 Buttons: `LT RT LB RB A B X Y DUP DDOWN DLEFT DRIGHT L3 R3`. Each color needs a different button. Priority: command line, then `--config`, then defaults.
 
+## Requirements
+
+Python 3.9+ and the `UnityPy` package (`start.bat` installs it for you). No other dependencies. The editor listens only on `127.0.0.1` and requires a random per-run token.
+
+## Troubleshooting
+
+- **"Game not found"**: paste the folder that contains `StageTour.exe` (Steam: right-click the game, Manage, Browse local files).
+- **Nothing changed in game**: make sure the game was closed while applying, and that you selected **Controller: classic** in the game's settings.
+- **The game won't start or shows errors after patching**: press *Restore original game file* (or `restore.bat`), or use Steam's *Verify integrity*, then open an issue with your setup.
+- **After a game update the layout is gone**: the update replaced the file. Apply again.
+
 ## Notes
 
 - Game updates or *Verify integrity* restore the original file. Run the tool again afterwards.
