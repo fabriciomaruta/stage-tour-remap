@@ -27,8 +27,12 @@ BUTTONS = {
 LANES = ["green", "red", "yellow", "blue", "orange"]
 DEFAULTS = {"green": "LT", "red": "LB", "yellow": "RB", "blue": "RT", "orange": "A"}
 SCHEMES = {"shoulders": "Gamepad.Controller.Shoulders", "default": "Gamepad.Controller.Default"}
-PLATFORM_DATA_DIR = "StandaloneWindows64" if os.name == "nt" else "StandaloneLinux64"
-SUBDIR = os.path.join("StageTour_Data", "StreamingAssets", "aa", PLATFORM_DATA_DIR)
+PLATFORM_DATA_DIRS = (
+    ("StandaloneWindows64", "StandaloneLinux64") if os.name == "nt"
+    else ("StandaloneLinux64", "StandaloneWindows64")
+)
+SUBDIRS = [os.path.join("StageTour_Data", "StreamingAssets", "aa", name)
+           for name in PLATFORM_DATA_DIRS]
 
 
 def steam_libraries():
@@ -73,13 +77,14 @@ def find_game(arg):
 
 def find_bundle(game):
     import UnityPy
-    for f in sorted(glob.glob(os.path.join(game, SUBDIR, "pcgroup*.bundle"))):
-        env = UnityPy.load(f)
-        for o in env.objects:
-            if o.type.name == "TextAsset" and o.read().m_Name.startswith("Gamepad."):
-                del env, o
-                gc.collect()
-                return f
+    for subdir in SUBDIRS:
+        for f in sorted(glob.glob(os.path.join(game, subdir, "pcgroup*.bundle"))):
+            env = UnityPy.load(f)
+            for o in env.objects:
+                if o.type.name == "TextAsset" and o.read().m_Name.startswith("Gamepad."):
+                    del env, o
+                    gc.collect()
+                    return f
     sys.exit("Could not find the gamepad schemes bundle. Is the game up to date / unmodified?")
 
 
@@ -195,7 +200,8 @@ def main():
     game = find_game(a.game_dir)
     print("Game:", game)
     if a.restore:
-        origs = glob.glob(os.path.join(game, SUBDIR, "pcgroup*.bundle.orig"))
+        origs = [f for subdir in SUBDIRS
+                 for f in glob.glob(os.path.join(game, subdir, "pcgroup*.bundle.orig"))]
         if not origs:
             sys.exit("No backup found - nothing to restore (or use Steam > Verify integrity of game files).")
         for o in origs:
